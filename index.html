@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dragon Ball Z: La Búsqueda del Ultra Instinto</title>
+  <style>
+    @import url('imagenes/principal_ultrainstinto.jpg');
+  
+
+    body {
+      font-family: 'Russo One', sans-serif;
+      background: url('https://i.imgur.com/Bc1WXjU.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .pagina {
+      display: none;
+      width: 90%;
+      max-width: 700px;
+      text-align: center;
+      background-color: rgba(0, 0, 0, 0.8);
+      border: 5px solid #f57c00;
+      border-radius: 20px;
+      box-shadow: 0 0 20px #f57c00;
+      padding: 30px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .pagina.active {
+      display: block;
+    }
+
+    h2 {
+      color: #f57c00;
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+
+    button {
+      margin: 10px;
+      padding: 15px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #0288d1;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #f57c00;
+      color: #000;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      border: 3px solid #0288d1;
+    }
+
+    @media screen and (max-width: 600px) {
+      p, h2 {
+        font-size: 1em;
+      }
+    }
+  </style>
+</head>
+<body>
+ 
+
+  <!-- PÁGINAS -->
+
+  <div class="pagina active" id="pagina1">
+    <h2>Dragon Ball Z: La Búsqueda del Ultra Instinto</h2>
+    <img src="imagenes/torneo.jpg" alt="Torneo del Poder">
+    <p>El Torneo del Poder ha comenzado. Goku debe alcanzar el Ultra Instinto para salvar el Universo 7.<br>¿Con quién debería enfrentarse primero?</p>
+    <button onclick="irAPagina(2)">A) Toppo del Universo 11</button>
+    <button onclick="irAPagina(3)">B) Dyspo, el veloz</button>
+  </div>
+
+  <div class="pagina" id="pagina2">
+    <h2>Pelea con Toppo</h2>
+    <img src="imagenes/topovsgoku.jpg" alt="Toppo vs Goku">
+    <p>Toppo ataca con justicia. Whis le dice: “¡No pienses, actúa por instinto!”<br>¿Qué técnica usará Goku?</p>
+    <button onclick="irAPagina(5)">A) Kaio-Ken ×20</button>
+    <button onclick="irAPagina(4)">B) Moverse sin pensar (modo Ultra Instinto)</button>
+  </div>
+
+  <div class="pagina" id="pagina3">
+    <h2>Velocidad contra Dyspo</h2>
+    <img src="imagenes/dyspo.jpg" alt="Dyspo y Goku">
+    <p>Dyspo es muy veloz. Hit aparece y dice: “Déjamelo a mí.”<br>¿Qué haces?</p>
+    <button onclick="irAPagina(4)">A) Dejar que Hit luche</button>
+    <button onclick="irAPagina(5)">B) Seguir luchando</button>
+  </div>
+
+  <div class="pagina" id="pagina4">
+    <h2>El Instinto Despierta</h2>
+    <img src="imagenes/ultrasindominar.jpg" alt="Goku Ultra Instinto">
+    <p>Goku empieza a dominar el Ultra Instinto. Jiren se levanta.<br>¿Qué hace Goku?</p>
+    <button onclick="irAPagina(6)">A) Enfrentarlo ahora</button>
+    <button onclick="irAPagina(7)">B) Esperar el momento justo</button>
+  </div>
+
+  <div class="pagina" id="pagina5">
+    <h2>Error Fatal</h2>
+    <img src="imagenes/derrotadogoku.jpg" alt="Goku cae">
+    <p>El Kaio-Ken lo debilita y es eliminado.<br><strong>Has perdido.</strong></p>
+    <button onclick="irAPagina(1)">🔁 Reiniciar</button>
+  </div>
+
+  <div class="pagina" id="pagina6">
+    <h2>Jiren te supera</h2>
+    <img src="imagenes/jiren gana.jpg" alt="Jiren vence">
+    <p>Goku aún no domina el Ultra Instinto y Jiren lo derrota.<br><strong>Has perdido.</strong></p>
+    <button onclick="irAPagina(1)">🔁 Reiniciar</button>
+  </div>
+
+  <div class="pagina" id="pagina7">
+    <h2>Ultra Instinto Perfecto</h2>
+    <img src="imagenes/goku gana.jpg" alt="Ultra Instinto Perfecto">
+    <p>Goku alcanza el Ultra Instinto Perfecto y derrota a Jiren.<br><strong>¡Has ganado!</strong></p>
+    <button onclick="irAPagina(1)">🔁 Jugar de nuevo</button>
+  </div>
+
+  <!-- Script -->
+  <script>
+    function irAPagina(numero) {
+      const paginas = document.querySelectorAll(".pagina");
+      paginas.forEach(p => p.classList.remove("active"));
+      document.getElementById("pagina" + numero).classList.add("active");
+    }
+  </script>
+</body>
+</html>
